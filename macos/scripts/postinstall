@@ -1,0 +1,9 @@
+#!/bin/sh
+# Launch in the active user's session only. Skip offline installs and loginwindow.
+if [ "$3" = / ]; then
+    uid=$(/usr/bin/stat -f %u /dev/console)
+    if [ "$uid" -ge 501 ]; then
+        /bin/launchctl asuser "$uid" /usr/bin/sudo -u "#$uid" /usr/bin/open -g /Applications/AmberEye.app || echo 'Open AmberEye from Applications.'
+    fi
+fi
+exit 0

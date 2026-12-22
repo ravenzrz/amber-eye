@@ -1,0 +1,47 @@
+name: Build and test wallpaper
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check NSIS
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - run: .\windows\build.cmd
+        shell: cmd
+      - run: .\tests\windows.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AmberEye-Windows
+          path: dist/*.exe
+          if-no-files-found: error
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./macos/build.sh
+      - name: Check universal app and compile tests
+        run: |
+          lipo build/root/AmberEye.app/Contents/MacOS/AmberWall -verify_arch x86_64 arm64
+          swiftc -swift-version 5 -O macos/Gaze.swift tests/main.swift -o build/check
+          if swift -e 'import Metal; exit(MTLCreateSystemDefaultDevice() == nil ? 1 : 0)'; then
+            build/check
+          else
+            echo 'Metal unavailable on virtual machine. Run build/check on a physical Mac.'
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AmberEye-macOS
+          path: dist/*.pkg
+          if-no-files-found: error
