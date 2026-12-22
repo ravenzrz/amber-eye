@@ -13,6 +13,7 @@ rc /nologo /i windows /fo build\icon.res windows\icon.rc || exit /b 1
 cl /nologo /EHsc /O2 /std:c++17 /utf-8 /MT tests\gaze.cpp /Fobuild\test.obj /Febuild\gaze.exe || exit /b 1
 build\gaze.exe || exit /b 1
 cl /nologo /EHsc /O2 /std:c++17 /utf-8 /MT windows\main.cpp build\icon.res /Fobuild\main.obj /Febuild\AmberEye.exe /link /SUBSYSTEM:WINDOWS d3d11.lib dxgi.lib d3dcompiler.lib windowscodecs.lib ole32.lib shell32.lib user32.lib advapi32.lib uuid.lib wtsapi32.lib || exit /b 1
+if not exist build\AmberEye.exe (dir build & exit /b 1)
 set "NSIS=%ProgramFiles(x86)%\NSIS\makensis.exe"
 if not exist "%NSIS%" set "NSIS=makensis.exe"
 "%NSIS%" /V2 windows\setup.nsi || exit /b 1
