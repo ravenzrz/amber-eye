@@ -8,10 +8,10 @@
 
 | 系统 | 安装包 | 安装完成后 |
 | --- | --- | --- |
-| macOS 14+，Apple 芯片或 Intel，支持 Metal | [下载 macOS 通用版](../../releases/latest/download/AmberEye-macOS-universal.pkg) | 安装到“应用程序”，自动启动。菜单栏的眼睛图标可控制壁纸。 |
-| Windows 10 / 11 x64，支持 Direct3D 11 | [下载 Windows 安装版](../../releases/latest/download/AmberEye-Windows-x64-Setup.exe) | 按默认选项安装，保留“立即启动并应用到主屏幕”，点击完成。控制菜单位于系统托盘。 |
+| macOS 14+，Apple 芯片或 Intel，支持 Metal | [下载 macOS 通用版](https://github.com/ravenzrz/amber-eye/releases/latest/download/AmberEye-macOS-universal.pkg) | 安装到“应用程序”，自动启动。菜单栏的眼睛图标可控制壁纸。 |
+| Windows 10 / 11 x64，支持 Direct3D 11 | [下载 Windows 安装版](https://github.com/ravenzrz/amber-eye/releases/latest/download/AmberEye-Windows-x64-Setup.exe) | 按默认选项安装，保留“立即启动并应用到主屏幕”，点击完成。控制菜单位于系统托盘。 |
 
-[全部版本和 SHA-256 校验文件](../../releases/latest) · [源码构建](#从源码构建)
+[全部版本和 SHA-256 校验文件](https://github.com/ravenzrz/amber-eye/releases/latest) · [源码构建](#从源码构建)
 
 两个版本都包含运行所需的纹理和程序。打开后自动适配当前主屏幕，按比例铺满，边缘会随屏幕比例裁切。桌面图标可照常点击。无需 Wallpaper Engine 或账号。安装后如未自动启动，请在“应用程序”或开始菜单打开 Amber Eye。
 
